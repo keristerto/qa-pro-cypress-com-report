@@ -18,10 +18,15 @@ jobs:
           # externo) e ficam no repo so para consulta.
           spec: cypress/e2e/1-getting-started/**/*.cy.js
 
+      - name: Gerar HTML do relatorio
+        if: always() # Gera o relatorio mesmo quando algum teste falha
+        run: npm run report
+
       - name: Upload Cypress Report
         if: always() # Certifique-se de que o relatório será salvo mesmo se os testes falharem
         uses: actions/upload-artifact@v7
         with:
           name: cypress-report # Nome do artifact
-          path: cypress/reports # Caminho onde o relatório está salvo
+          path: cypress/reports/html # Caminho onde o relatório está salvo
           retention-days: 3 # Define que o artifact expira em 3 dias
+          if-no-files-found: error # Falha explicitamente se o relatorio nao existir
