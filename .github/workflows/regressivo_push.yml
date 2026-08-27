@@ -13,6 +13,10 @@ jobs:
         uses: cypress-io/github-action@v4
         with:
           browser: chrome
+          # Roda apenas os testes do projeto. A pasta 2-advanced-examples
+          # sao os specs de exemplo do Cypress (177 testes contra um site
+          # externo) e ficam no repo so para consulta.
+          spec: cypress/e2e/1-getting-started/**/*.cy.js
 
       - name: Upload Cypress Report
         if: always() # Certifique-se de que o relatório será salvo mesmo se os testes falharem
