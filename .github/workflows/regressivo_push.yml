@@ -1,4 +1,4 @@
-name: Cypress Tests
+name: Rodando testes Cypress no push
 
 on: push
 
